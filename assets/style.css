@@ -1,8 +1,8 @@
 /* Ύφος: φύλλο τεχνικού σχεδίου. Κρύο λευκό χαρτί, μελάνι σκούρο μπλε,
    ένα πράσινο «εγκρίθηκε» για τα κουμπιά και τα τικ. */
 :root {
-  --paper: #f3f6f7;
-  --paper-2: #e8eef1;
+  --paper: #eef2f6;
+  --paper-2: #e2e9f0;
   --ink: #16283a;
   --muted: #4f5f6e;
   --line: #b9c7d1;
@@ -46,11 +46,42 @@ a { color: inherit; }
 @media (max-width: 860px) { .nav a:not(.nav__cta) { display: none; } }
 
 /* Πάνω μέρος: φύλλο σχεδίου με κάναβο, πλαίσιο και υπόμνημα */
-.hero { padding: 2.5rem 0 3.5rem; }
+/* Το πάνω μέρος σε σκούρο μπλε κάναβο, με σχέδια ποιότητας δεξιά και αριστερά */
+.hero {
+  position: relative; overflow: hidden; isolation: isolate;
+  padding: clamp(2.5rem, 5vw, 4.5rem) 0 clamp(3rem, 6vw, 5rem);
+  background-color: var(--ink);
+  background-image:
+    linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px),
+    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+}
+.hero > .wrap { position: relative; z-index: 1; width: min(100% - 2.5rem, 64rem); }
+.art {
+  position: absolute; top: 50%; z-index: 0; height: auto;
+  width: clamp(230px, calc(50vw - 32rem + 40px), 380px);
+  transform: translateY(-50%);
+  fill: none; stroke: #7d93a9; stroke-width: 1.4; stroke-linejoin: round;
+  font: 500 13px var(--font);
+}
+.art text { fill: #9fb2c4; stroke: none; }
+.art .big { font-size: 30px; font-weight: 700; fill: #b7c7d6; }
+.art .fill { fill: #7d93a9; stroke: none; }
+.art .dot { fill: var(--ink); }
+.art .thin { stroke-width: .9; opacity: .8; }
+.art .dash { stroke-dasharray: 6 5; stroke-width: 1; }
+.art .axis { stroke-dasharray: 14 4 2 4; stroke-width: .8; opacity: .7; }
+.art--l { left: max(0px, calc(50% - 32rem - 420px)); }
+.art--r { right: max(0px, calc(50% - 32rem - 420px)); }
+@media (max-width: 1100px) { .art { opacity: .45; } }
+@media (max-width: 860px) { .art { display: none; } }
 .sheet {
   position: relative;
   border: 1.5px solid var(--ink);
-  outline: 1px solid var(--ink); outline-offset: 6px;
+  outline: 1px solid #9fb2c4; outline-offset: 6px;
+  box-shadow: 0 30px 60px -30px rgba(0,0,0,.55);
   background-color: #fbfcfc;
   background-image:
     linear-gradient(var(--grid) 1px, transparent 1px),
@@ -62,8 +93,8 @@ a { color: inherit; }
 .sheet__body { padding: clamp(2rem, 5vw, 4.5rem) clamp(1.5rem, 5vw, 4.5rem) clamp(2rem, 5vw, 4rem); }
 .hero__who { color: var(--muted); font-weight: 500; margin-bottom: 1.25rem; }
 .hero h1 {
-  font-size: clamp(2rem, 4.6vw, 3.6rem); font-weight: 700; line-height: 1.08;
-  letter-spacing: -.015em; max-width: 17ch;
+  font-size: clamp(2rem, 3.5vw, 2.85rem); font-weight: 700; line-height: 1.1;
+  letter-spacing: -.015em; max-width: 21ch;
 }
 .hero__lead { margin-top: 1.5rem; max-width: 52ch; font-size: 1.15rem; color: var(--muted); }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.25rem; }
