@@ -73,6 +73,8 @@ a { color: inherit; }
 .art .thin { stroke-width: .9; opacity: .8; }
 .art .dash { stroke-dasharray: 6 5; stroke-width: 1; }
 .art .axis { stroke-dasharray: 14 4 2 4; stroke-width: .8; opacity: .7; }
+.art .bar { fill: rgba(159,178,196,.16); }
+.art .trend { stroke: #b7c7d6; stroke-width: 2; }
 .art--l { left: max(0px, calc(50% - 32rem - 420px)); }
 .art--r { right: max(0px, calc(50% - 32rem - 420px)); }
 @media (max-width: 1100px) { .art { opacity: .45; } }
