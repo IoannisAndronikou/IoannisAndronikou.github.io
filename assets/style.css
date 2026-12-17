@@ -206,3 +206,12 @@ a { color: inherit; }
 @media (min-width: 641px) {
   .services > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
+
+/* Σήματα εκπαίδευσης: πλακέτες στο ύφος του υπομνήματος */
+.badges { list-style: none; margin: 2.25rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .75rem; }
+.badge { display: flex; align-items: stretch; border: 1.5px solid var(--ink); background: #fff; font-size: .85rem; line-height: 1.25; }
+.badge__mark {
+  display: flex; align-items: center; padding: .55rem .8rem;
+  background: var(--ink); color: #fff; font-weight: 700; letter-spacing: .02em; white-space: nowrap;
+}
+.badge__txt { display: flex; align-items: center; padding: .55rem .8rem; max-width: 17rem; font-weight: 500; }
