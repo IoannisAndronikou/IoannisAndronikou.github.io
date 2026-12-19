@@ -84,18 +84,13 @@ a { color: inherit; }
 .art--r { right: max(0px, calc(50% - 32rem - 420px)); }
 @media (max-width: 1100px) { .art { opacity: .45; } }
 @media (max-width: 860px) { .art { display: none; } }
-/* Στις ανοιχτές ενότητες: σκούρο μελάνι, πολύ αχνό, μόνο όπου υπάρχει χώρος στα πλάγια */
-.sec:not(.contact) .bg-art {
-  --a-s: var(--ink); --a-t: var(--ink); --a-b: var(--ink);
-  --a-bar: rgba(22,40,58,.07); --a-dot: var(--paper);
-  opacity: .14;
-}
-.sec--alt .bg-art { --a-dot: #fff; }
-/* Μικρότερα, μέσα στο κενό περιθώριο, για να μην πέφτουν πάνω στα κείμενα */
-.sec .art { opacity: 1; width: clamp(150px, calc(50vw - 36rem - 20px), 380px); }
-.sec .art--l { left: 10px; }
-.sec .art--r { right: 10px; }
-@media (max-width: 1439px) { .sec .bg-art { display: none; } }
+/* Επικοινωνία: ίδια σχέδια με την αρχή, σταθερά στα πλάγια. Το περιεχόμενο στο ίδιο πλάτος
+   με την αρχή, για να μένει χώρος για τα σχέδια. */
+.contact > .wrap { width: min(100% - 2.5rem, 64rem); }
+.contact .art { opacity: 1; width: clamp(150px, calc(50vw - 32rem - 20px), 380px); }
+.contact .art--l { left: max(10px, calc(50% - 32rem - 420px)); }
+.contact .art--r { right: max(10px, calc(50% - 32rem - 420px)); }
+@media (max-width: 1279px) { .contact .bg-art { display: none; } }
 .sheet {
   position: relative;
   border: 1.5px solid var(--ink);
@@ -242,6 +237,7 @@ a { color: inherit; }
 .creds__list span { color: var(--muted); font-size: .97rem; }
 .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
 .skills h4 { font-size: 1rem; padding-bottom: .5rem; border-bottom: 1.5px solid var(--ink); }
+.skills h4 small { font-size: .8em; font-weight: 500; color: var(--muted); }
 .skills ul { margin: .75rem 0 0; padding-left: 1.1rem; color: var(--muted); font-size: .97rem; }
 .skills li + li { margin-top: .35rem; }
 @media (max-width: 760px) { .skills { grid-template-columns: 1fr; } }
