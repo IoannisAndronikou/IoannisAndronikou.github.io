@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<title>Κάρτα {{person.name}} - αρχείο εκτύπωσης</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&display=swap">
+<style>
+  /* Κάρτα 85 x 55 mm + 3 mm περιθώριο κοπής γύρω γύρω = 91 x 61 mm.
+     Τα κείμενα μένουν τουλάχιστον 4 mm μέσα από τη γραμμή κοπής (7 mm από την άκρη). */
+  @page { size: 91mm 61mm; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 91mm; }
+  body { font-family: "Commissioner", sans-serif; color: #16283a; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { position: relative; width: 91mm; height: 61mm; overflow: hidden; break-after: page; }
+  .page:last-child { break-after: auto; }
+  .abs { position: absolute; }
+
+  /* Μπροστά: χαρτί με κάναβο, διπλό πλαίσιο σχεδίου, όνομα, υπόμνημα */
+  .front {
+    background-color: #fbfcfc;
+    background-image: linear-gradient(rgba(22,40,58,.07) .2mm, transparent .2mm), linear-gradient(90deg, rgba(22,40,58,.07) .2mm, transparent .2mm);
+    background-size: 4mm 4mm;
+  }
+  .frame { left: 7mm; top: 7mm; width: 77mm; height: 47mm; border: .35mm solid #16283a; }
+  .frame2 { left: 8.2mm; top: 8.2mm; width: 74.6mm; height: 44.6mm; border: .2mm solid #16283a; }
+  .name { left: 12mm; top: 13mm; font-weight: 700; font-size: 5.6mm; line-height: 1.05; letter-spacing: -.05mm; }
+  .role { left: 12mm; top: 20.3mm; font-weight: 500; font-size: 2.7mm; line-height: 1.25; color: #4f5f6e; }
+  .edu { left: 12mm; top: 28.6mm; font-size: 2.45mm; font-weight: 500; }
+  /* Σήματα εκπαίδευσης: ίδιες πλακέτες με τη σελίδα */
+  .bdg { left: 12mm; bottom: 11.5mm; display: flex; gap: 1.4mm; }
+  .bdg div { display: flex; border: .25mm solid #16283a; background: #fff; font-size: 1.8mm; line-height: 1.2; }
+  .bdg b { background: #16283a; color: #fff; padding: 1.1mm 1.4mm; font-weight: 700; display: flex; align-items: center; white-space: nowrap; }
+  .bdg span { padding: 1.1mm 1.4mm; font-weight: 500; display: flex; align-items: center; }
+  /* Διακριτικά: κύκλος PDCA και δείκτες (KPI), μόνο γραμμές */
+  .cart { right: 11.5mm; top: 24mm; width: 27mm; }
+  .art { display: block; width: 100%; height: auto; fill: none; stroke: #8a9caf; stroke-width: 2.2; stroke-linejoin: round; }
+  .art text { display: none; }
+  .art .big { display: inline; font: 700 34px "Commissioner", sans-serif; fill: #8a9caf; stroke: none; }
+  .art .fill { fill: #8a9caf; stroke: none; }
+  .art .thin { stroke-width: 1.4; opacity: .7; }
+  .art .dash { stroke-dasharray: 8 6; stroke-width: 1.6; }
+  .art .bar { fill: rgba(138,156,175,.18); }
+  .art .trend { stroke: #0d6b58; stroke-width: 2.6; }
+
+  /* Πίσω: σκούρο μπλε, στοιχεία και QR */
+  .back { background: #16283a; color: #fff; }
+  .rows { left: 10mm; top: 10mm; width: 44mm; font-size: 2.55mm; line-height: 1.25; }
+  .rows div { padding: 1.35mm 0; border-bottom: .2mm solid #3a4d60; }
+  .rows div:first-child { border-top: .2mm solid #3a4d60; }
+  .rows span { display: block; font-size: 1.95mm; color: #a9b8c5; }
+  .rows b { font-weight: 600; }
+  .qrbox { right: 10mm; top: 10mm; width: 25mm; height: 25mm; background: #fff; padding: 1mm; }
+  .qrbox svg { width: 100%; height: 100%; display: block; }
+  .qrcap { right: 10mm; top: 36.5mm; width: 25mm; text-align: center; font-size: 1.95mm; color: #a9b8c5; line-height: 1.25; }
+  .site { right: 10mm; bottom: 9.5mm; font-size: 2.3mm; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<div class="page front">
+  <div class="abs frame"></div>
+  <div class="abs frame2"></div>
+  <div class="abs name">{{person.name}}</div>
+  <div class="abs role">Σύμβουλος Συστημάτων Διαχείρισης<br>Ποιότητας ISO 9001:2026</div>
+  <div class="abs edu">Μηχανολόγος Μηχανικός, MSc</div>
+  <div class="abs cart">{{artCard}}</div>
+  <div class="abs bdg">
+    <div><b>TÜV NORD</b><span>Lead Auditor Training<br>ISO 9001:2026</span></div>
+    <div><b>CQI &amp; IRCA</b><span>Certified Course<br>No 2911</span></div>
+  </div>
+</div>
+
+<div class="page back">
+  <div class="abs rows">
+    <div><span>Τηλέφωνο</span><b>{{phoneDisplay}}</b></div>
+    <div><span>Email</span><b>{{contact.email}}</b></div>
+    <div><span>Περιοχή</span><b>{{contact.area}}</b></div>
+  </div>
+  <div class="abs qrbox">{{qrSvgPrint}}</div>
+  <div class="abs qrcap">Η σελίδα μου</div>
+  <div class="abs site">{{siteHost}}</div>
+</div>
+
+</body>
+</html>

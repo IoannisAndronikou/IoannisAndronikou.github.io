@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<title>Φυλλάδιο {{person.name}} - αρχείο εκτύπωσης</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&display=swap">
+<style>
+  /* Φυλλάδιο A5 (148 x 210 mm) + 3 mm περιθώριο κοπής = 154 x 216 mm. 2 σελίδες: μπροστά, πίσω.
+     Τα κείμενα μένουν τουλάχιστον 8 mm μέσα από τη γραμμή κοπής (11 mm από την άκρη). */
+  @page { size: 154mm 216mm; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 154mm; }
+  body { font-family: "Commissioner", sans-serif; color: #16283a; font-size: 3.05mm; line-height: 1.38;
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { position: relative; width: 154mm; height: 216mm; overflow: hidden; break-after: page; display: flex; flex-direction: column; background: #fff; }
+  .page:last-child { break-after: auto; }
+  .f-foot, .b-foot { position: relative; }
+  .gap { flex: 1 0 5mm; }
+  .pad { padding-left: 11mm; padding-right: 11mm; }
+  h1, h2, h3 { font-weight: 700; line-height: 1.15; }
+
+  .navy {
+    background-color: #16283a; color: #fff;
+    background-image:
+      linear-gradient(rgba(255,255,255,.05) .25mm, transparent .25mm),
+      linear-gradient(90deg, rgba(255,255,255,.05) .25mm, transparent .25mm),
+      linear-gradient(rgba(255,255,255,.025) .2mm, transparent .2mm),
+      linear-gradient(90deg, rgba(255,255,255,.025) .2mm, transparent .2mm);
+    background-size: 20mm 20mm, 20mm 20mm, 5mm 5mm, 5mm 5mm;
+  }
+  .art { fill: none; stroke: #7d93a9; stroke-width: 1.4; stroke-linejoin: round; font: 500 13px "Commissioner", sans-serif; }
+  .art text { fill: #9fb2c4; stroke: none; }
+  .art .big { font-size: 30px; font-weight: 700; fill: #b7c7d6; }
+  .art .fill { fill: #7d93a9; stroke: none; }
+  .art .thin { stroke-width: .9; opacity: .8; }
+  .art .dash { stroke-dasharray: 6 5; stroke-width: 1; }
+  .art .axis { stroke-dasharray: 14 4 2 4; stroke-width: .8; opacity: .7; }
+  .art .bar { fill: rgba(159,178,196,.16); }
+  .art .trend { stroke: #b7c7d6; stroke-width: 2; }
+
+  /* ---------- ΜΠΡΟΣΤΑ ---------- */
+  .f-top { position: relative; padding-top: 12mm; padding-bottom: 8mm; }
+  .f-top .art { position: absolute; right: 4mm; top: 5mm; width: 58mm; opacity: .8; }
+  .who { font-size: 3mm; color: #c4d0da; font-weight: 500; position: relative; max-width: 66mm; }
+  .f-top h1 { position: relative; margin-top: 19mm; font-size: 8.6mm; letter-spacing: -.1mm; max-width: 122mm; }
+  .f-top .lead { position: relative; margin-top: 3.5mm; font-size: 3.5mm; color: #c4d0da; max-width: 105mm; }
+
+  .benefits { list-style: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: 7mm; margin-top: 6mm; }
+  .benefits li { display: grid; grid-template-columns: 5.4mm 1fr; column-gap: 2.6mm; padding: 2.7mm 0; border-top: .25mm solid #b9c7d1; }
+  .benefits li::before {
+    content: ""; grid-row: span 2; width: 4.6mm; height: 4.6mm; margin-top: .2mm;
+    border: .35mm solid #0d6b58; background: #dcede8
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%230d6b58' stroke-width='2'/%3E%3C/svg%3E") center/80% no-repeat;
+  }
+  .benefits h3 { font-size: 3.35mm; font-weight: 600; }
+  .benefits p { color: #4f5f6e; font-size: 2.85mm; margin-top: .6mm; }
+
+  .note { margin-top: 4mm; border-left: .8mm solid #16283a; padding: .6mm 0 .6mm 4mm; }
+  .note h3 { font-size: 3.2mm; font-weight: 600; }
+  .note p { color: #4f5f6e; font-size: 2.85mm; margin-top: .5mm; }
+
+  .f-foot { margin-top: auto; padding-top: 5mm; padding-bottom: 11mm; display: flex; align-items: flex-end; justify-content: space-between; gap: 6mm; }
+  .f-foot .name { font-weight: 700; font-size: 4mm; }
+  .f-foot .role { color: #c4d0da; font-size: 2.85mm; margin-top: .6mm; }
+  .f-foot .tel { font-weight: 600; font-size: 3.5mm; margin-top: 2mm; }
+  .turn { font-size: 2.85mm; color: #c4d0da; text-align: right; }
+
+  /* ---------- ΠΙΣΩ ---------- */
+  .b-body { padding-top: 12mm; }
+  .b-body h2 { font-size: 5.4mm; letter-spacing: -.05mm; }
+  .b-body h2 + p { color: #4f5f6e; margin-top: 1.4mm; max-width: 118mm; font-size: 2.95mm; }
+  .services { display: grid; grid-template-columns: 1fr 1fr; margin-top: 4mm; border-top: .25mm solid #b9c7d1; }
+  .services div { padding: 1.8mm 3mm 2mm 0; border-bottom: .25mm solid #b9c7d1; }
+  .services div:nth-child(even) { padding-left: 4mm; border-left: .25mm solid #b9c7d1; }
+  .services div:last-child { grid-column: 1 / -1; }
+  .services b { display: block; font-weight: 600; font-size: 3.1mm; }
+  .services span { color: #4f5f6e; font-size: 2.75mm; }
+
+  .sec2 { margin-top: 5.5mm; }
+  .flow { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 4mm; }
+  .flow li { position: relative; padding-right: 2.4mm; }
+  .flow li::after { content: ""; position: absolute; top: 3.3mm; left: 8.5mm; right: 1.2mm; height: .3mm; background: #16283a; }
+  .flow li::before { content: ""; position: absolute; top: 2.55mm; right: .6mm; border-left: 1.7mm solid #16283a; border-top: .9mm solid transparent; border-bottom: .9mm solid transparent; }
+  .flow li:last-child::after, .flow li:last-child::before { display: none; }
+  .flow .n { display: grid; place-items: center; width: 6.8mm; height: 6.8mm; border: .3mm solid #16283a; font-weight: 700; font-size: 3mm; background: #fff; }
+  .flow li:last-child .n { background: #0d6b58; border-color: #0d6b58; color: #fff; }
+  .flow b { display: block; margin-top: 2mm; font-size: 2.85mm; font-weight: 600; line-height: 1.2; }
+  .flow span { display: block; margin-top: .8mm; color: #4f5f6e; font-size: 2.5mm; line-height: 1.3; }
+  .fine { margin-top: 3mm; color: #4f5f6e; font-size: 2.6mm; }
+
+  .profile { display: grid; grid-template-columns: 1fr auto; gap: 5mm; align-items: start; margin-top: 3mm; }
+  .profile p { font-size: 2.95mm; }
+  .badges { display: grid; gap: 1.6mm; }
+  .badge { display: flex; border: .3mm solid #16283a; font-size: 2.4mm; line-height: 1.2; }
+  .badge b { background: #16283a; color: #fff; padding: 1.4mm 2mm; font-weight: 700; display: flex; align-items: center; white-space: nowrap; width: 18mm; }
+  .badge span { padding: 1.4mm 2mm; display: flex; align-items: center; font-weight: 500; width: 36mm; }
+
+  .b-foot { margin-top: auto; padding-top: 6mm; padding-bottom: 11mm; display: grid; grid-template-columns: 1fr 33mm; gap: 7mm; align-items: center; }
+  .b-foot h2 { font-size: 5.4mm; }
+  .b-foot .sub { color: #c4d0da; font-size: 2.85mm; margin-top: 1.2mm; }
+  .rows { margin-top: 3.5mm; border-top: .25mm solid #3a4d60; }
+  .rows div { display: grid; grid-template-columns: 19mm 1fr; padding: 1.5mm 0; border-bottom: .25mm solid #3a4d60; font-size: 3mm; }
+  .rows span { color: #a9b8c5; }
+  .rows b { font-weight: 600; }
+  .qr { background: #fff; padding: 1.6mm; }
+  .qr svg { display: block; width: 100%; height: auto; }
+  .qr p { text-align: center; color: #16283a; font-size: 2.4mm; font-weight: 600; margin-top: .6mm; }
+</style>
+</head>
+<body>
+
+<!-- ===================== ΜΠΡΟΣΤΑ ===================== -->
+<div class="page">
+  <div class="navy f-top pad">
+    {{artBand}}
+    <p class="who">{{person.name}}, {{education.diploma}}, MSc</p>
+    <h1>Γιατί η επιχείρησή σας χρειάζεται πιστοποίηση ISO&nbsp;9001:2026</h1>
+    <p class="lead">Το πιο διαδεδομένο πρότυπο για Συστήματα Διαχείρισης Ποιότητας, για επιχειρήσεις κάθε μεγέθους και κάθε κλάδου.</p>
+  </div>
+
+  <div class="pad">
+    <ul class="benefits">
+      <li><h3>Εμπιστοσύνη πελατών και συνεργατών</h3><p>Η ποιότητά σας ελέγχεται από ανεξάρτητο φορέα, όχι μόνο από εσάς.</p></li>
+      <li><h3>Διαγωνισμοί και μεγάλοι πελάτες</h3><p>Ζητείται συχνά σε δημόσιους διαγωνισμούς και στην αξιολόγηση προμηθευτών.</p></li>
+      <li><h3>Οργάνωση που δεν εξαρτάται από ένα πρόσωπο</h3><p>Κάθε εργασία έχει σαφή τρόπο, υπεύθυνο και έλεγχο.</p></li>
+      <li><h3>Λιγότερα λάθη και παράπονα</h3><p>Τα προβλήματα καταγράφονται, βρίσκεται η αιτία και δεν επαναλαμβάνονται.</p></li>
+      <li><h3>Αποφάσεις με στοιχεία</h3><p>Μετρήσιμοι στόχοι και δείκτες, αντί για εκτιμήσεις.</p></li>
+      <li><h3>Συνεχής βελτίωση</h3><p>Τακτικός έλεγχος του συστήματος, εσωτερικά και από τον φορέα.</p></li>
+    </ul>
+    <div class="note">
+      <h3>Η νέα έκδοση ISO 9001:2026</h3>
+      <p>Δημοσιεύτηκε τον Σεπτέμβριο του 2026 και αντικαθιστά την έκδοση του 2015. Αν ξεκινάτε τώρα, ξεκινάτε κατευθείαν με τη νέα έκδοση.</p>
+    </div>
+  </div>
+
+  <div class="gap"></div>
+  <div class="navy f-foot pad">
+    <div>
+      <p class="name">{{person.name}}</p>
+      <p class="role">{{person.roleLong}}</p>
+      <p class="tel">{{phoneDisplay}}<br>{{contact.email}}</p>
+    </div>
+    <p class="turn">Υπηρεσίες και επικοινωνία<br>στην πίσω όψη</p>
+  </div>
+</div>
+
+<!-- ===================== ΠΙΣΩ ===================== -->
+<div class="page">
+  <div class="pad b-body">
+    <h2>Συμβουλευτικές υπηρεσίες</h2>
+    <p>Ολοκληρωμένη υποστήριξη σε κάθε φάση ανάπτυξης και εφαρμογής του Συστήματος Διαχείρισης Ποιότητας, ως εξωτερικός συνεργάτης.</p>
+    <div class="services">
+      <div><b>Ανάλυση αποκλίσεων (gap analysis)</b><span>Αξιολόγηση της υφιστάμενης λειτουργίας.</span></div>
+      <div><b>Σχεδιασμός του Συστήματος</b><span>Διεργασίες, αρμοδιότητες, δείκτες απόδοσης.</span></div>
+      <div><b>Τεκμηρίωση</b><span>Πολιτική, στόχοι, διαδικασίες και έντυπα.</span></div>
+      <div><b>Κίνδυνοι και ευκαιρίες</b><span>Εντοπισμός, αξιολόγηση, ενέργειες.</span></div>
+      <div><b>Εκπαίδευση προσωπικού</b><span>Στις απαιτήσεις του Συστήματος.</span></div>
+      <div><b>Εσωτερικές επιθεωρήσεις</b><span>Κατά ISO 19011, πριν από τον φορέα.</span></div>
+      <div><b>Υποστήριξη στην πιστοποίηση</b><span>Προετοιμασία, παρουσία στην επιθεώρηση του φορέα και διορθωτικές ενέργειες.</span></div>
+    </div>
+
+    <div class="sec2">
+      <h2>Μεθοδολογία συνεργασίας</h2>
+      <ol class="flow">
+        <li><span class="n">1</span><b>Αρχική συνάντηση</b><span>Γνωριμία με την επιχείρηση και τους στόχους της.</span></li>
+        <li><span class="n">2</span><b>Αξιολόγηση και πρόταση</b><span>Πλάνο εργασιών και χρονοδιάγραμμα.</span></li>
+        <li><span class="n">3</span><b>Υλοποίηση</b><span>Σύστημα, τεκμηρίωση, εκπαίδευση.</span></li>
+        <li><span class="n">4</span><b>Εσωτερική επιθεώρηση</b><span>Έλεγχος και διορθώσεις.</span></li>
+        <li><span class="n">5</span><b>Επιθεώρηση πιστοποίησης</b><span>Από ανεξάρτητο φορέα πιστοποίησης.</span></li>
+      </ol>
+    </div>
+
+    <div class="sec2">
+      <h2>Προφίλ</h2>
+      <div class="profile">
+        <p>{{education.diploma}} με μεταπτυχιακό «Διοίκηση και Οικονομία για Μηχανικούς». Ολοκλήρωσε την εκπαίδευση της TÜV NORD για Επιθεωρητή / Επικεφαλής Επιθεωρητή ISO 9001:2026, πρόγραμμα πιστοποιημένο από CQI &amp; IRCA.</p>
+        <div class="badges">
+          <div class="badge"><b>TÜV NORD</b><span>Lead Auditor Training ISO 9001:2026</span></div>
+          <div class="badge"><b>CQI &amp; IRCA</b><span>Certified Course No 2911</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="gap"></div>
+  <div class="navy b-foot pad">
+    <div>
+      <h2>Επικοινωνία</h2>
+      <p class="sub">Για μια αρχική συζήτηση χωρίς καμία δέσμευση.</p>
+      <div class="rows">
+        <div><span>Τηλέφωνο</span><b>{{phoneDisplay}}</b></div>
+        <div><span>Email</span><b>{{contact.email}}</b></div>
+        <div><span>Περιοχή</span><b>{{contact.area}}</b></div>
+      </div>
+    </div>
+    <div class="qr">{{qrSvgPrint}}<p>{{siteHost}}</p></div>
+  </div>
+</div>
+
+</body>
+</html>

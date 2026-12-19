@@ -1,0 +1,41 @@
+{
+  "_σημείωση": "ΟΛΑ τα στοιχεία ζουν εδώ. Μετά από αλλαγή: node build.mjs. Ό,τι είναι κενό (\"\") δεν εμφανίζεται. Ό,τι έχει ΕΚΚΡΕΜΕΙ είναι προσωρινό και το build το λέει στο τέλος.",
+
+  "siteUrl": "https://ioannisandronikou.github.io",
+  "_siteUrl": "GitHub Pages του λογαριασμού IoannisAndronikou. Από αυτή βγαίνει το QR. Αν μπει δικό του domain, το GitHub στέλνει την παλιά διεύθυνση στη νέα.",
+
+  "person": {
+    "name": "Ιωάννης Ανδρονίκου",
+    "nameLatin": "Ioannis Andronikou",
+    "given": "Ιωάννης",
+    "family": "Ανδρονίκου",
+    "role": "Σύμβουλος Ποιότητας ISO 9001",
+    "roleLong": "Σύμβουλος Συστημάτων Διαχείρισης Ποιότητας ISO 9001:2026"
+  },
+
+  "contact": {
+    "mobile": "+306900000000",
+    "_mobile": "ΕΚΚΡΕΜΕΙ: προσωρινό νούμερο",
+    "email": "andronikou@hotmail.gr",
+    "linkedin": "https://www.linkedin.com/in/ΕΚΚΡΕΜΕΙ",
+    "area": "Κεντρική Μακεδονία",
+    "_area": "ΕΚΚΡΕΜΕΙ: προσωρινή περιοχή",
+    "remote": "Και εξ αποστάσεως, για όσα δεν χρειάζονται επίσκεψη."
+  },
+
+  "education": {
+    "diploma": "Διπλωματούχος Μηχανολόγος Μηχανικός",
+    "diplomaSchool": "",
+    "msc": "Μεταπτυχιακό «Διοίκηση και Οικονομία για Μηχανικούς»",
+    "mscSchool": "",
+    "_school": "Αν συμπληρωθούν τα ιδρύματα, εμφανίζονται κάτω από τον τίτλο."
+  },
+
+  "course": {
+    "title": "ISO 9001:2026 Επιθεωρητής / Επικεφαλής Επιθεωρητής Συστημάτων Διαχείρισης Ποιότητας",
+    "provider": "TÜV NORD Hellas",
+    "accreditation": "CQI & IRCA Certified Course No 2911, provided by TÜV NORD CERT GmbH",
+    "details": "5 ημέρες, 40 ώρες, με γραπτή εξέταση",
+    "year": "2026"
+  }
+}
