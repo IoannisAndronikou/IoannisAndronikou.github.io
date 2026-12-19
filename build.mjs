@@ -45,6 +45,8 @@ vars.badges = `<ul class="badges" aria-label="Εκπαίδευση">
 
 vars.artLeft = artLeft();
 vars.artRight = artRight();
+// Τα σχέδια μένουν σταθερά στην οθόνη: ένα αντίγραφο σε κάθε ενότητα, που φαίνεται μόνο μέσα σε αυτήν
+vars.bgArt = `<div class="bg-art" aria-hidden="true">${vars.artLeft}${vars.artRight}</div>`;
 vars.artBand = artBand();
 vars.artCard = artCard();
 // Η γραμμή LinkedIn εμφανίζεται μόνο όταν μπει ο πραγματικός σύνδεσμος

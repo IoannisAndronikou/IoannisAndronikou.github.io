@@ -59,26 +59,43 @@ a { color: inherit; }
   background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
 }
 .hero > .wrap { position: relative; z-index: 1; width: min(100% - 2.5rem, 64rem); }
+/* Τα σχέδια είναι σταθερά στην οθόνη. Κάθε ενότητα κόβει (clip-path) το δικό της αντίγραφο,
+   οπότε στο σκούρο μπλε φαίνονται ανοιχτά και στο λευκό σαν αχνό μελάνι. */
+.hero, .sec { clip-path: inset(0); }
+.bg-art { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.sec > .wrap { position: relative; z-index: 1; }
 .art {
   position: absolute; top: 50%; z-index: 0; height: auto;
   width: clamp(230px, calc(50vw - 32rem + 40px), 380px);
   transform: translateY(-50%);
-  fill: none; stroke: #7d93a9; stroke-width: 1.4; stroke-linejoin: round;
+  fill: none; stroke: var(--a-s, #7d93a9); stroke-width: 1.4; stroke-linejoin: round;
   font: 500 13px var(--font);
 }
-.art text { fill: #9fb2c4; stroke: none; }
-.art .big { font-size: 30px; font-weight: 700; fill: #b7c7d6; }
-.art .fill { fill: #7d93a9; stroke: none; }
-.art .dot { fill: var(--ink); }
+.art text { fill: var(--a-t, #9fb2c4); stroke: none; }
+.art .big { font-size: 30px; font-weight: 700; fill: var(--a-b, #b7c7d6); }
+.art .fill { fill: var(--a-s, #7d93a9); stroke: none; }
+.art .dot { fill: var(--a-dot, var(--ink)); }
 .art .thin { stroke-width: .9; opacity: .8; }
 .art .dash { stroke-dasharray: 6 5; stroke-width: 1; }
 .art .axis { stroke-dasharray: 14 4 2 4; stroke-width: .8; opacity: .7; }
-.art .bar { fill: rgba(159,178,196,.16); }
-.art .trend { stroke: #b7c7d6; stroke-width: 2; }
+.art .bar { fill: var(--a-bar, rgba(159,178,196,.16)); }
+.art .trend { stroke: var(--a-b, #b7c7d6); stroke-width: 2; }
 .art--l { left: max(0px, calc(50% - 32rem - 420px)); }
 .art--r { right: max(0px, calc(50% - 32rem - 420px)); }
 @media (max-width: 1100px) { .art { opacity: .45; } }
 @media (max-width: 860px) { .art { display: none; } }
+/* Στις ανοιχτές ενότητες: σκούρο μελάνι, πολύ αχνό, μόνο όπου υπάρχει χώρος στα πλάγια */
+.sec:not(.contact) .bg-art {
+  --a-s: var(--ink); --a-t: var(--ink); --a-b: var(--ink);
+  --a-bar: rgba(22,40,58,.07); --a-dot: var(--paper);
+  opacity: .14;
+}
+.sec--alt .bg-art { --a-dot: #fff; }
+/* Μικρότερα, μέσα στο κενό περιθώριο, για να μην πέφτουν πάνω στα κείμενα */
+.sec .art { opacity: 1; width: clamp(150px, calc(50vw - 36rem - 20px), 380px); }
+.sec .art--l { left: 10px; }
+.sec .art--r { right: 10px; }
+@media (max-width: 1439px) { .sec .bg-art { display: none; } }
 .sheet {
   position: relative;
   border: 1.5px solid var(--ink);
