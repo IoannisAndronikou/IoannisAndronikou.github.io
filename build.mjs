@@ -65,7 +65,8 @@ vars.jsonld = JSON.stringify({
   hasCredential: [
     { '@type': 'EducationalOccupationalCredential', name: education.diploma },
     { '@type': 'EducationalOccupationalCredential', name: education.msc },
-    { '@type': 'EducationalOccupationalCredential', name: course.title, recognizedBy: { '@type': 'Organization', name: 'TÜV NORD' } }
+    { '@type': 'EducationalOccupationalCredential', name: course.title, recognizedBy: { '@type': 'Organization', name: 'TÜV NORD' } },
+    { '@type': 'EducationalOccupationalCredential', name: cfg.esg.title, recognizedBy: { '@type': 'Organization', name: cfg.esg.body } }
   ]
 }).replace(/</g, '\\u003c');
 

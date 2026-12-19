@@ -36,5 +36,11 @@
     "accreditation": "CQI & IRCA Certified Course No 2911, provided by TÜV NORD CERT GmbH",
     "details": "5 ημέρες, 40 ώρες, με γραπτή εξέταση",
     "year": "2026"
+  },
+
+  "esg": {
+    "title": "Εταιρική Υπευθυνότητα & Βιώσιμη Ανάπτυξη - ESG & Sustainability Performance Management",
+    "body": "ACTA - Τεχνοβλαστός Αριστοτελείου Πανεπιστημίου Θεσσαλονίκης",
+    "standard": "Πιστοποίηση προσώπων κατά ISO/IEC 17024"
   }
 }
