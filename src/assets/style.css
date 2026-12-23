@@ -183,8 +183,8 @@ a { color: inherit; }
   border-left: 8px solid var(--ink); border-top: 5px solid transparent; border-bottom: 5px solid transparent;
 }
 .flow li:last-child::after, .flow li:last-child::before { display: none; }
-/* Σύμβολα βημάτων, σε γραμμή τεχνικού σχεδίου. Κινούνται λίγο όταν περνά ο κέρσορας
-   ή, στο κινητό, όταν ακουμπάς το βήμα (κλάση .go, από το μικρό script στο index.html). */
+/* Σύμβολα βημάτων, σε γραμμή τεχνικού σχεδίου. Κινούνται λίγο όταν περνά ο κέρσορας,
+   όταν πρωτοεμφανίζονται και, στο κινητό, όταν ακουμπάς το βήμα (κλάση .go, από το μικρό script στο index.html). */
 .flow__i {
   display: block; width: 3rem; height: 3rem; overflow: visible; color: var(--ink);
   fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;

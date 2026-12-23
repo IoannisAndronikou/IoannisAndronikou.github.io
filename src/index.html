@@ -227,18 +227,29 @@
 </footer>
 
 <script>
-  // Κινητό: με κάθε άγγιγμα σε βήμα της μεθοδολογίας, το σύμβολό του κινείται από την αρχή
-  document.querySelectorAll('.flow li').forEach(function (li) {
-    var t;
-    li.addEventListener('click', function (e) {
-      if (e.pointerType === 'mouse') return;
-      clearTimeout(t);
+  // Μεθοδολογία: κάθε σύμβολο κινείται μία φορά όταν εμφανίζεται στην οθόνη,
+  // και στο κινητό ξανά με κάθε άγγιγμα στο βήμα.
+  (function () {
+    var steps = [].slice.call(document.querySelectorAll('.flow li'));
+    function play(li) {
+      clearTimeout(li.flowTimer);
       li.classList.add('go', 'still');
       li.getBoundingClientRect();
       li.classList.remove('still');
-      t = setTimeout(function () { li.classList.remove('go'); }, 1500);
+      li.flowTimer = setTimeout(function () { li.classList.remove('go'); }, 1500);
+    }
+    steps.forEach(function (li) {
+      li.addEventListener('click', function (e) { if (e.pointerType !== 'mouse') play(li); });
     });
-  });
+    if (!('IntersectionObserver' in window)) return;
+    var seen = new IntersectionObserver(function (entries) {
+      entries.filter(function (e) { return e.isIntersecting; }).forEach(function (e, i) {
+        seen.unobserve(e.target);
+        setTimeout(function () { play(e.target); }, 200 + i * 350);
+      });
+    }, { threshold: .8 });
+    steps.forEach(function (li) { seen.observe(li); });
+  })();
 </script>
 
 </body>
