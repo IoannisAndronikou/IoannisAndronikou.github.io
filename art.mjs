@@ -96,6 +96,14 @@ export function artBand() {
   return `<svg class="art" viewBox="0 0 520 340" aria-hidden="true" focusable="false">${pdca(140, 140, 100)}${kpi(300, 50, 160, 150)}</svg>`;
 }
 
+// Για κινητό και tablet: τα ίδια σχέδια σε λωρίδα, αφού στα πλάγια δεν υπάρχει χώρος.
+export function artStripA() {
+  return `<svg class="art art--a" viewBox="4 30 516 262" aria-hidden="true" focusable="false">${pdca(140, 140, 100)}${kpi(300, 50, 160, 150)}</svg>`;
+}
+export function artStripB() {
+  return `<svg class="art art--b" viewBox="104 34 536 366" aria-hidden="true" focusable="false">${flow(110, 40)}${controlChart(345, 140, 250, 150)}</svg>`;
+}
+
 // Για την κάρτα: μικρά και χωρίς κείμενα, μόνο τα σχήματα.
 export function artCard() {
   return `<svg class="art" viewBox="0 0 470 250" aria-hidden="true" focusable="false">${pdca(120, 115, 92)}${kpi(280, 40, 170, 150, false)}</svg>`;

@@ -82,15 +82,12 @@ a { color: inherit; }
 .art .trend { stroke: var(--a-b, #b7c7d6); stroke-width: 2; }
 .art--l { left: max(0px, calc(50% - 32rem - 420px)); }
 .art--r { right: max(0px, calc(50% - 32rem - 420px)); }
-@media (max-width: 1100px) { .art { opacity: .45; } }
-@media (max-width: 860px) { .art { display: none; } }
 /* Επικοινωνία: ίδια σχέδια με την αρχή, σταθερά στα πλάγια. Το περιεχόμενο στο ίδιο πλάτος
    με την αρχή, για να μένει χώρος για τα σχέδια. */
 .contact > .wrap { width: min(100% - 2.5rem, 64rem); }
 .contact .art { opacity: 1; width: clamp(150px, calc(50vw - 32rem - 20px), 380px); }
 .contact .art--l { left: max(10px, calc(50% - 32rem - 420px)); }
 .contact .art--r { right: max(10px, calc(50% - 32rem - 420px)); }
-@media (max-width: 1279px) { .contact .bg-art { display: none; } }
 .sheet {
   position: relative;
   border: 1.5px solid var(--ink);
@@ -256,7 +253,7 @@ a { color: inherit; }
 .qr figcaption { font-size: .9rem; color: var(--muted); margin-top: .5rem; text-align: center; }
 @media (max-width: 760px) {
   .contact__grid { grid-template-columns: 1fr; }
-  .qr { justify-self: start; }
+  .qr { justify-self: center; }
   .contact__list li { grid-template-columns: 1fr; gap: 0; }
 }
 
@@ -274,3 +271,27 @@ a { color: inherit; }
   background: var(--ink); color: #fff; font-weight: 700; letter-spacing: .02em; white-space: nowrap;
 }
 .badge__txt { display: flex; align-items: center; padding: .55rem .8rem; max-width: 17rem; font-weight: 500; }
+
+/* Κινητό και tablet: στα πλάγια δεν χωράνε τα σχέδια, οπότε μπαίνουν σε λωρίδα.
+   Tablet: και τα τέσσερα μαζί. Κινητό: PDCA και δείκτες στην αρχή, ροή και διάγραμμα ελέγχου στο τέλος. */
+.art-strip { display: none; }
+@media (max-width: 1279px) {
+  .hero .bg-art, .contact .bg-art { display: none; }
+  .art-strip { display: grid; grid-template-columns: 1.15fr 1fr; gap: 2.5rem; align-items: center; max-width: 52rem; margin: 0 auto; }
+  .art-strip .art { position: static; transform: none; opacity: 1; width: 100%; font-size: 16px; }
+  .art-strip .art--b { font-size: 14px; }
+  .hero { padding-top: 2rem; }
+  .hero .art-strip { margin-bottom: 2rem; }
+  .contact .art-strip { grid-column: 1 / -1; width: 100%; }
+}
+@media (max-width: 640px) {
+  .art-strip { display: block; max-width: 25rem; }
+  .hero { padding-top: 1.5rem; }
+  .hero .art-strip { margin-bottom: 1.5rem; }
+  .hero .art--b, .contact .art--a { display: none; }
+  .actions .btn, .contact .btn { width: 100%; }
+}
+/* Άνετο άγγιγμα με το δάχτυλο σε κινητό και tablet */
+@media (pointer: coarse) {
+  .nav a, .contact__list a { display: inline-block; padding-block: .6rem; margin-block: -.35rem; }
+}

@@ -5,7 +5,7 @@ import path from 'node:path';
 import QRCode from 'qrcode';
 import { PNG } from 'pngjs';
 import jsQR from 'jsqr';
-import { artLeft, artRight, artBand, artCard } from './art.mjs';
+import { artLeft, artRight, artBand, artCard, artStripA, artStripB } from './art.mjs';
 
 const root = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
 const p = (...a) => path.join(root, ...a);
@@ -47,6 +47,7 @@ vars.artLeft = artLeft();
 vars.artRight = artRight();
 // Τα σχέδια μένουν σταθερά στην οθόνη: ένα αντίγραφο σε κάθε ενότητα, που φαίνεται μόνο μέσα σε αυτήν
 vars.bgArt = `<div class="bg-art" aria-hidden="true">${vars.artLeft}${vars.artRight}</div>`;
+vars.artStrip = `<div class="art-strip" aria-hidden="true">${artStripA()}${artStripB()}</div>`;
 vars.artBand = artBand();
 vars.artCard = artCard();
 // Η γραμμή LinkedIn εμφανίζεται μόνο όταν μπει ο πραγματικός σύνδεσμος
