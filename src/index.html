@@ -226,5 +226,20 @@
   </div>
 </footer>
 
+<script>
+  // Κινητό: με κάθε άγγιγμα σε βήμα της μεθοδολογίας, το σύμβολό του κινείται από την αρχή
+  document.querySelectorAll('.flow li').forEach(function (li) {
+    var t;
+    li.addEventListener('click', function (e) {
+      if (e.pointerType === 'mouse') return;
+      clearTimeout(t);
+      li.classList.add('go', 'still');
+      li.getBoundingClientRect();
+      li.classList.remove('still');
+      t = setTimeout(function () { li.classList.remove('go'); }, 1500);
+    });
+  });
+</script>
+
 </body>
 </html>
