@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <title>Κάρτα {{person.name}} - αρχείο εκτύπωσης</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&display=swap">
 <style>
   /* Κάρτα 85 x 55 mm + 3 mm περιθώριο κοπής γύρω γύρω = 91 x 61 mm.
      Τα κείμενα μένουν τουλάχιστον 4 mm μέσα από τη γραμμή κοπής (7 mm από την άκρη). */
   @page { size: 91mm 61mm; margin: 0; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { width: 91mm; }
-  body { font-family: "Commissioner", sans-serif; color: #16283a; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Fira Sans", sans-serif; color: #16283a; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .page { position: relative; width: 91mm; height: 61mm; overflow: hidden; break-after: page; }
   .page:last-child { break-after: auto; }
   .abs { position: absolute; }
@@ -35,7 +35,7 @@
   .cart { right: 11.5mm; top: 24mm; width: 27mm; }
   .art { display: block; width: 100%; height: auto; fill: none; stroke: #8a9caf; stroke-width: 2.2; stroke-linejoin: round; }
   .art text { display: none; }
-  .art .big { display: inline; font: 700 34px "Commissioner", sans-serif; fill: #8a9caf; stroke: none; }
+  .art .big { display: inline; font: 700 34px "Fira Sans", sans-serif; fill: #8a9caf; stroke: none; }
   .art .fill { fill: #8a9caf; stroke: none; }
   .art .thin { stroke-width: 1.4; opacity: .7; }
   .art .dash { stroke-dasharray: 8 6; stroke-width: 1.6; }
