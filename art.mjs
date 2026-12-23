@@ -65,7 +65,7 @@ function controlChart(x, y, w, h) {
 function kpi(x, y, w, h, label = true) {
   // Ράβδοι δείκτη ανά τρίμηνο, γραμμή στόχου και βέλος τάσης προς τα πάνω
   let s = `<line x1="${x}" y1="${y}" x2="${x}" y2="${y + h}"/><line x1="${x}" y1="${y + h}" x2="${x + w}" y2="${y + h}"/>`;
-  const vals = [0.38, 0.5, 0.47, 0.64, 0.8];
+  const vals = [0.38, 0.5, 0.64, 0.8];
   const n = vals.length, slot = (w - 16) / n, bw = slot * 0.5;
   const tops = vals.map((v, i) => {
     const bx = x + 16 + i * slot, by = y + h * (1 - v);

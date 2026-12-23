@@ -73,7 +73,7 @@
       <h2 id="giati-h">Τα οφέλη της πιστοποίησης ISO 9001</h2>
       <p>Το ISO 9001 είναι το πιο διαδεδομένο πρότυπο για συστήματα διαχείρισης ποιότητας. Δεν αφορά μόνο μεγάλες εταιρείες: ταιριάζει σε κάθε μέγεθος και κάθε κλάδο.</p>
     </div>
-    <ul class="checklist">
+    <ul class="benefits">
       <li>
         <h3>Εμπιστοσύνη από πελάτες και συνεργάτες</h3>
         <p>Η πιστοποίηση δείχνει ότι η ποιότητά σας ελέγχεται από ανεξάρτητο φορέα, όχι μόνο από εσάς.</p>
@@ -225,6 +225,21 @@
     <p>Τα ονόματα TÜV NORD, CQI και IRCA αναφέρονται μόνο για να περιγράψουν την εκπαίδευση που έχω ολοκληρώσει.</p>
   </div>
 </footer>
+
+<script>
+  // Κινητό: με κάθε άγγιγμα σε βήμα της μεθοδολογίας, το σύμβολό του κινείται από την αρχή
+  document.querySelectorAll('.flow li').forEach(function (li) {
+    var t;
+    li.addEventListener('click', function (e) {
+      if (e.pointerType === 'mouse') return;
+      clearTimeout(t);
+      li.classList.add('go', 'still');
+      li.getBoundingClientRect();
+      li.classList.remove('still');
+      t = setTimeout(function () { li.classList.remove('go'); }, 1500);
+    });
+  });
+</script>
 
 </body>
 </html>

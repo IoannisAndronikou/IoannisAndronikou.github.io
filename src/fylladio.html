@@ -15,7 +15,7 @@
   .page { position: relative; width: 154mm; height: 216mm; overflow: hidden; break-after: page; display: flex; flex-direction: column; background: #fff; }
   .page:last-child { break-after: auto; }
   .f-foot, .b-foot { position: relative; }
-  .gap { flex: 1 0 5mm; }
+  .gap { flex: 1 0 3.5mm; }
   .pad { padding-left: 11mm; padding-right: 11mm; }
   h1, h2, h3 { font-weight: 700; line-height: 1.15; }
 
@@ -46,12 +46,7 @@
   .f-top .lead { position: relative; margin-top: 3.5mm; font-size: 3.5mm; color: #c4d0da; max-width: 105mm; }
 
   .benefits { list-style: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: 7mm; margin-top: 6mm; }
-  .benefits li { display: grid; grid-template-columns: 5.4mm 1fr; column-gap: 2.6mm; padding: 2.7mm 0; border-top: .25mm solid #b9c7d1; }
-  .benefits li::before {
-    content: ""; grid-row: span 2; width: 4.6mm; height: 4.6mm; margin-top: .2mm;
-    border: .35mm solid #0d6b58; background: #dcede8
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%230d6b58' stroke-width='2'/%3E%3C/svg%3E") center/80% no-repeat;
-  }
+  .benefits li { padding: 2.9mm 0 3.1mm; border-top: .25mm solid #b9c7d1; }
   .benefits h3 { font-size: 3.35mm; font-weight: 600; }
   .benefits p { color: #4f5f6e; font-size: 2.85mm; margin-top: .6mm; }
 
@@ -66,45 +61,48 @@
   .turn { font-size: 2.85mm; color: #c4d0da; text-align: right; }
 
   /* ---------- ΠΙΣΩ ---------- */
-  .b-body { padding-top: 12mm; }
-  .b-body h2 { font-size: 5.4mm; letter-spacing: -.05mm; }
+  .b-body { padding-top: 11mm; }
+  .b-body h2 { font-size: 5mm; letter-spacing: -.05mm; }
   .b-body h2 + p { color: #4f5f6e; margin-top: 1.4mm; max-width: 118mm; font-size: 2.95mm; }
-  .services { display: grid; grid-template-columns: 1fr 1fr; margin-top: 4mm; border-top: .25mm solid #b9c7d1; }
-  .services div { padding: 1.8mm 3mm 2mm 0; border-bottom: .25mm solid #b9c7d1; }
+  .services { display: grid; grid-template-columns: 1fr 1fr; margin-top: 3mm; border-top: .25mm solid #b9c7d1; }
+  .services div { padding: 1.1mm 3mm 1.3mm 0; border-bottom: .25mm solid #b9c7d1; }
   .services div:nth-child(even) { padding-left: 4mm; border-left: .25mm solid #b9c7d1; }
   .services div:last-child { grid-column: 1 / -1; }
   .services b { display: block; font-weight: 600; font-size: 3.1mm; }
   .services span { color: #4f5f6e; font-size: 2.75mm; }
 
-  .sec2 { margin-top: 5.5mm; }
-  .flow { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 4mm; }
+  .sec2 { margin-top: 4.8mm; }
+  .flow { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 3.2mm; }
   .flow li { position: relative; padding-right: 2.4mm; }
-  .flow li::after { content: ""; position: absolute; top: 3.3mm; left: 8.5mm; right: 1.2mm; height: .3mm; background: #16283a; }
-  .flow li::before { content: ""; position: absolute; top: 2.55mm; right: .6mm; border-left: 1.7mm solid #16283a; border-top: .9mm solid transparent; border-bottom: .9mm solid transparent; }
+  .flow li::after { content: ""; position: absolute; top: 4.2mm; left: 10.6mm; right: 2mm; height: .3mm; background: #16283a; }
+  .flow li::before { content: ""; position: absolute; top: 3.45mm; right: 1.4mm; border-left: 1.7mm solid #16283a; border-top: .9mm solid transparent; border-bottom: .9mm solid transparent; }
   .flow li:last-child::after, .flow li:last-child::before { display: none; }
-  .flow .n { display: grid; place-items: center; width: 6.8mm; height: 6.8mm; border: .3mm solid #16283a; font-weight: 700; font-size: 3mm; background: #fff; }
-  .flow li:last-child .n { background: #0d6b58; border-color: #0d6b58; color: #fff; }
+  /* Τα ίδια σύμβολα βημάτων με τη σελίδα */
+  .flow__i { display: block; width: 8.4mm; height: 8.4mm; overflow: visible; color: #16283a; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .flow li:last-child .flow__i { color: #0d6b58; }
+  .flow__i .solid { fill: currentColor; stroke: none; }
+  .flow__i .bg { fill: #fff; }
   .flow b { display: block; margin-top: 2mm; font-size: 2.85mm; font-weight: 600; line-height: 1.2; }
   .flow span { display: block; margin-top: .8mm; color: #4f5f6e; font-size: 2.5mm; line-height: 1.3; }
   .fine { margin-top: 3mm; color: #4f5f6e; font-size: 2.6mm; }
 
-  .profile { display: grid; grid-template-columns: 1fr auto; gap: 5mm; align-items: start; margin-top: 3mm; }
-  .profile p { font-size: 2.95mm; }
+  .profile { display: grid; grid-template-columns: 1fr auto; gap: 5mm; align-items: start; margin-top: 2.4mm; }
+  .profile p { font-size: 2.85mm; }
   .badges { display: grid; gap: 1.6mm; }
   .badge { display: flex; border: .3mm solid #16283a; font-size: 2.4mm; line-height: 1.2; }
-  .badge b { background: #16283a; color: #fff; padding: 1.4mm 2mm; font-weight: 700; display: flex; align-items: center; white-space: nowrap; width: 22mm; }
-  .badge span { padding: 1.4mm 2mm; display: flex; align-items: center; font-weight: 500; width: 32mm; }
+  .badge b { background: #16283a; color: #fff; padding: 1.4mm 2mm; font-weight: 700; display: flex; align-items: center; white-space: nowrap; width: 21mm; }
+  .badge span { padding: 1.4mm 2mm; display: flex; align-items: center; font-weight: 500; width: 30mm; }
 
-  .b-foot { margin-top: auto; padding-top: 6mm; padding-bottom: 11mm; display: grid; grid-template-columns: 1fr 33mm; gap: 7mm; align-items: center; }
-  .b-foot h2 { font-size: 5.4mm; }
+  .b-foot { margin-top: auto; padding-top: 5mm; padding-bottom: 11mm; display: grid; grid-template-columns: 1fr 30mm; gap: 7mm; align-items: center; }
+  .b-foot h2 { font-size: 5mm; }
   .b-foot .sub { color: #c4d0da; font-size: 2.85mm; margin-top: 1.2mm; }
-  .rows { margin-top: 3.5mm; border-top: .25mm solid #3a4d60; }
-  .rows div { display: grid; grid-template-columns: 19mm 1fr; padding: 1.5mm 0; border-bottom: .25mm solid #3a4d60; font-size: 3mm; }
+  .rows { margin-top: 2.5mm; border-top: .25mm solid #3a4d60; }
+  .rows div { display: grid; grid-template-columns: 19mm 1fr; padding: 1.1mm 0; border-bottom: .25mm solid #3a4d60; font-size: 3mm; }
   .rows span { color: #a9b8c5; }
   .rows b { font-weight: 600; }
-  .qr { background: #fff; padding: 1.6mm; }
+  .qr { background: #fff; padding: 1.3mm; }
   .qr svg { display: block; width: 100%; height: auto; }
-  .qr p { text-align: center; color: #16283a; font-size: 2.4mm; font-weight: 600; margin-top: .6mm; }
+  .qr p { text-align: center; color: #16283a; font-size: 2.05mm; font-weight: 600; margin-top: .3mm; }
 </style>
 </head>
 <body>
@@ -162,11 +160,11 @@
     <div class="sec2">
       <h2>Μεθοδολογία συνεργασίας</h2>
       <ol class="flow">
-        <li><span class="n">1</span><b>Αρχική συνάντηση</b><span>Γνωριμία με την επιχείρηση και τους στόχους της.</span></li>
-        <li><span class="n">2</span><b>Αξιολόγηση και πρόταση</b><span>Πλάνο εργασιών και χρονοδιάγραμμα.</span></li>
-        <li><span class="n">3</span><b>Υλοποίηση</b><span>Σύστημα, τεκμηρίωση, εκπαίδευση.</span></li>
-        <li><span class="n">4</span><b>Εσωτερική επιθεώρηση</b><span>Έλεγχος και διορθώσεις.</span></li>
-        <li><span class="n">5</span><b>Επιθεώρηση πιστοποίησης</b><span>Από ανεξάρτητο φορέα πιστοποίησης.</span></li>
+        <li><svg class="flow__i" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M33 19h8a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-1v5l-6-5h-8a3 3 0 0 1-3-3v-2"/><path class="bg" d="M6 9h22a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3H15l-6 5v-5H6a3 3 0 0 1-3-3V12a3 3 0 0 1 3-3z"/><circle class="solid" cx="11" cy="17.5" r="1.7"/><circle class="solid" cx="17" cy="17.5" r="1.7"/><circle class="solid" cx="23" cy="17.5" r="1.7"/></svg><b>Αρχική συνάντηση</b><span>Γνωριμία με την επιχείρηση και τους στόχους της.</span></li>
+        <li><svg class="flow__i" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="10" y="7" width="28" height="37" rx="2"/><path class="bg" d="M18 4h12v6H18z"/><path d="M15 18l2.5 2.5L22 16"/><path d="M26 18.5h7"/><path d="M15 27l2.5 2.5L22 25"/><path d="M26 27.5h7"/><path d="M15 36l2.5 2.5L22 34"/><path d="M26 36.5h7"/></svg><b>Αξιολόγηση και πρόταση</b><span>Πλάνο εργασιών και χρονοδιάγραμμα.</span></li>
+        <li><svg class="flow__i" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 5h18l8 8v30H8z"/><path d="M26 5v8h8"/><path d="M13 21h15"/><path d="M13 27h15"/><path d="M13 33h9"/><g><path class="bg" d="M31 43l1-5 11-11 4 4-11 11z"/><path d="M40 30l4 4"/></g></svg><b>Υλοποίηση</b><span>Σύστημα, τεκμηρίωση, εκπαίδευση.</span></li>
+        <li><svg class="flow__i" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 5h20l7 7v30H6z"/><path d="M26 5v7h7"/><path d="M11 18h14M11 24h14M11 30h9"/><g><circle class="bg" cx="30" cy="31" r="8"/><path d="M35.7 36.7l8 8"/></g></svg><b>Εσωτερική επιθεώρηση</b><span>Έλεγχος και διορθώσεις.</span></li>
+        <li><svg class="flow__i" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="4" y="8" width="38" height="27" rx="1.5"/><path d="M10 16h20M10 22h14"/><g><path class="bg" d="M30 36l-2 9 6-3 6 3-2-9"/><circle class="bg" cx="34" cy="30" r="7.5"/><path d="M30.5 30l2.4 2.4 4.6-4.6"/></g></svg><b>Επιθεώρηση πιστοποίησης</b><span>Από ανεξάρτητο φορέα πιστοποίησης.</span></li>
       </ol>
     </div>
 
@@ -176,7 +174,7 @@
         <p>{{education.diploma}} με μεταπτυχιακό «Διοίκηση και Οικονομία για Μηχανικούς». Ολοκλήρωσε την εκπαίδευση της TÜV NORD για Επιθεωρητή / Επικεφαλής Επιθεωρητή ISO 9001:2026, πρόγραμμα πιστοποιημένο από CQI &amp; IRCA. Πιστοποιημένος κατά ISO/IEC 17024 στην Εταιρική Υπευθυνότητα και Βιώσιμη Ανάπτυξη (ESG), ACTA - Τεχνοβλαστός ΑΠΘ.</p>
         <div class="badges">
           <div class="badge"><b>TÜV NORD</b><span>Lead Auditor Training ISO 9001:2026</span></div>
-          <div class="badge"><b>CQI &amp; IRCA</b><span>Certified Course No 2911</span></div>
+          <div class="badge"><b>CQI &amp; IRCA</b><span>Certified Course<br>No&nbsp;2911</span></div>
           <div class="badge"><b>ISO/IEC 17024</b><span>ESG &amp; Sustainability Performance Management</span></div>
         </div>
       </div>
